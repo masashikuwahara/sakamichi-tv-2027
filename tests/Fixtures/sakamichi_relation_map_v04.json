@@ -1,0 +1,630 @@
+[
+  {
+    "child": "generations",
+    "parent": "groups",
+    "local": [
+      "group_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "group",
+    "hasMany": "generations"
+  },
+  {
+    "child": "member_aliases",
+    "parent": "members",
+    "local": [
+      "member_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "member",
+    "hasMany": "aliases"
+  },
+  {
+    "child": "member_aliases",
+    "parent": "groups",
+    "local": [
+      "group_hint_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "groupHint",
+    "hasMany": "hintedMemberAliases"
+  },
+  {
+    "child": "collection_runs",
+    "parent": "source_definitions",
+    "local": [
+      "source_definition_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "sourceDefinition",
+    "hasMany": "collectionRuns"
+  },
+  {
+    "child": "source_records",
+    "parent": "source_definitions",
+    "local": [
+      "source_definition_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "sourceDefinition",
+    "hasMany": "sourceRecords"
+  },
+  {
+    "child": "source_record_versions",
+    "parent": "source_records",
+    "local": [
+      "source_record_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "sourceRecord",
+    "hasMany": "versions"
+  },
+  {
+    "child": "source_record_versions",
+    "parent": "collection_runs",
+    "local": [
+      "collection_run_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "collectionRun",
+    "hasMany": "sourceRecordVersions"
+  },
+  {
+    "child": "evidence_items",
+    "parent": "source_record_versions",
+    "local": [
+      "source_record_version_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "sourceRecordVersion",
+    "hasMany": "evidenceItems"
+  },
+  {
+    "child": "member_memberships",
+    "parent": "members",
+    "local": [
+      "member_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "member",
+    "hasMany": "memberships"
+  },
+  {
+    "child": "member_memberships",
+    "parent": "groups",
+    "local": [
+      "group_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "group",
+    "hasMany": "memberships"
+  },
+  {
+    "child": "member_memberships",
+    "parent": "generations",
+    "local": [
+      "generation_id",
+      "group_id"
+    ],
+    "remote": [
+      "id",
+      "group_id"
+    ],
+    "belongsTo": "generation",
+    "hasMany": "memberships"
+  },
+  {
+    "child": "member_memberships",
+    "parent": "evidence_items",
+    "local": [
+      "evidence_item_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "evidenceItem",
+    "hasMany": "memberMemberships"
+  },
+  {
+    "child": "programs",
+    "parent": "evidence_items",
+    "local": [
+      "crown_review_evidence_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "crownReviewEvidence",
+    "hasMany": "crownReviewedPrograms"
+  },
+  {
+    "child": "program_aliases",
+    "parent": "programs",
+    "local": [
+      "program_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "program",
+    "hasMany": "aliases"
+  },
+  {
+    "child": "program_crowns",
+    "parent": "programs",
+    "local": [
+      "program_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "program",
+    "hasMany": "crowns"
+  },
+  {
+    "child": "program_crowns",
+    "parent": "groups",
+    "local": [
+      "group_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "group",
+    "hasMany": "programCrowns"
+  },
+  {
+    "child": "program_crowns",
+    "parent": "members",
+    "local": [
+      "member_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "member",
+    "hasMany": "programCrowns"
+  },
+  {
+    "child": "program_crowns",
+    "parent": "evidence_items",
+    "local": [
+      "evidence_item_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "evidenceItem",
+    "hasMany": "programCrowns"
+  },
+  {
+    "child": "member_program_roles",
+    "parent": "members",
+    "local": [
+      "member_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "member",
+    "hasMany": "programRoles"
+  },
+  {
+    "child": "member_program_roles",
+    "parent": "programs",
+    "local": [
+      "program_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "program",
+    "hasMany": "memberRoles"
+  },
+  {
+    "child": "member_program_roles",
+    "parent": "evidence_items",
+    "local": [
+      "evidence_item_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "evidenceItem",
+    "hasMany": "memberProgramRoles"
+  },
+  {
+    "child": "episodes",
+    "parent": "programs",
+    "local": [
+      "program_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "program",
+    "hasMany": "episodes"
+  },
+  {
+    "child": "episodes",
+    "parent": "evidence_items",
+    "local": [
+      "first_tv_evidence_item_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "firstTvEvidence",
+    "hasMany": "firstTvEpisodes"
+  },
+  {
+    "child": "episodes",
+    "parent": "evidence_items",
+    "local": [
+      "crown_override_evidence_item_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "crownOverrideEvidence",
+    "hasMany": "crownOverrideEpisodes"
+  },
+  {
+    "child": "episodes",
+    "parent": "episodes",
+    "local": [
+      "merged_into_episode_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "mergedIntoEpisode",
+    "hasMany": "mergedEpisodes"
+  },
+  {
+    "child": "broadcasts",
+    "parent": "episodes",
+    "local": [
+      "episode_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "episode",
+    "hasMany": "broadcasts"
+  },
+  {
+    "child": "broadcasts",
+    "parent": "channels",
+    "local": [
+      "channel_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "channel",
+    "hasMany": "broadcasts"
+  },
+  {
+    "child": "broadcasts",
+    "parent": "broadcasts",
+    "local": [
+      "rerun_of_broadcast_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "rerunOfBroadcast",
+    "hasMany": "reruns"
+  },
+  {
+    "child": "broadcast_evidence_links",
+    "parent": "broadcasts",
+    "local": [
+      "broadcast_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "broadcast",
+    "hasMany": "evidenceLinks"
+  },
+  {
+    "child": "broadcast_evidence_links",
+    "parent": "evidence_items",
+    "local": [
+      "evidence_item_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "evidenceItem",
+    "hasMany": "broadcastLinks"
+  },
+  {
+    "child": "appearances",
+    "parent": "episodes",
+    "local": [
+      "episode_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "episode",
+    "hasMany": "appearances"
+  },
+  {
+    "child": "appearances",
+    "parent": "members",
+    "local": [
+      "member_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "member",
+    "hasMany": "appearances"
+  },
+  {
+    "child": "appearances",
+    "parent": "member_memberships",
+    "local": [
+      "member_membership_id",
+      "member_id"
+    ],
+    "remote": [
+      "id",
+      "member_id"
+    ],
+    "belongsTo": "memberMembership",
+    "hasMany": "appearances"
+  },
+  {
+    "child": "appearance_candidates",
+    "parent": "source_records",
+    "local": [
+      "source_record_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "sourceRecord",
+    "hasMany": "appearanceCandidates"
+  },
+  {
+    "child": "appearance_candidates",
+    "parent": "members",
+    "local": [
+      "member_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "member",
+    "hasMany": "appearanceCandidates"
+  },
+  {
+    "child": "appearance_candidates",
+    "parent": "episodes",
+    "local": [
+      "episode_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "episode",
+    "hasMany": "appearanceCandidates"
+  },
+  {
+    "child": "appearance_candidates",
+    "parent": "appearances",
+    "local": [
+      "appearance_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "appearance",
+    "hasMany": "candidates"
+  },
+  {
+    "child": "candidate_evidence_links",
+    "parent": "appearance_candidates",
+    "local": [
+      "candidate_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "candidate",
+    "hasMany": "evidenceLinks"
+  },
+  {
+    "child": "candidate_evidence_links",
+    "parent": "evidence_items",
+    "local": [
+      "evidence_item_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "evidenceItem",
+    "hasMany": "candidateLinks"
+  },
+  {
+    "child": "appearance_evidence_links",
+    "parent": "appearances",
+    "local": [
+      "appearance_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "appearance",
+    "hasMany": "evidenceLinks"
+  },
+  {
+    "child": "appearance_evidence_links",
+    "parent": "evidence_items",
+    "local": [
+      "evidence_item_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "evidenceItem",
+    "hasMany": "appearanceLinks"
+  },
+  {
+    "child": "group_performances",
+    "parent": "episodes",
+    "local": [
+      "episode_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "episode",
+    "hasMany": "groupPerformances"
+  },
+  {
+    "child": "group_performances",
+    "parent": "groups",
+    "local": [
+      "group_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "group",
+    "hasMany": "groupPerformances"
+  },
+  {
+    "child": "group_performances",
+    "parent": "evidence_items",
+    "local": [
+      "evidence_item_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "evidenceItem",
+    "hasMany": "groupPerformances"
+  },
+  {
+    "child": "group_performance_songs",
+    "parent": "group_performances",
+    "local": [
+      "group_performance_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "groupPerformance",
+    "hasMany": "songs"
+  },
+  {
+    "child": "aggregation_runs",
+    "parent": "rule_versions",
+    "local": [
+      "rule_version_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "ruleVersion",
+    "hasMany": "aggregationRuns"
+  },
+  {
+    "child": "aggregation_results",
+    "parent": "aggregation_runs",
+    "local": [
+      "aggregation_run_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "aggregationRun",
+    "hasMany": "results"
+  },
+  {
+    "child": "aggregation_results",
+    "parent": "members",
+    "local": [
+      "member_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "member",
+    "hasMany": "aggregationResults"
+  },
+  {
+    "child": "aggregation_results",
+    "parent": "groups",
+    "local": [
+      "group_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "group",
+    "hasMany": "aggregationResults"
+  },
+  {
+    "child": "coverage_days",
+    "parent": "source_definitions",
+    "local": [
+      "source_definition_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "sourceDefinition",
+    "hasMany": "coverageDays"
+  },
+  {
+    "child": "coverage_days",
+    "parent": "collection_runs",
+    "local": [
+      "collection_run_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "collectionRun",
+    "hasMany": "coverageDays"
+  },
+  {
+    "child": "exports",
+    "parent": "aggregation_runs",
+    "local": [
+      "aggregation_run_id"
+    ],
+    "remote": [
+      "id"
+    ],
+    "belongsTo": "aggregationRun",
+    "hasMany": "exports"
+  }
+]

@@ -1,0 +1,3175 @@
+{
+  "groups": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "code",
+        "VARCHAR(32)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "name",
+        "VARCHAR(100)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "color",
+        "CHAR(7)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "active_from",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "active_to",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "notes",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "index": [],
+    "checks": [
+      [
+        "period",
+        "active_to IS NULL OR active_from IS NULL OR active_from < active_to"
+      ]
+    ]
+  },
+  "generations": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "group_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "generation_code",
+        "VARCHAR(32)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "label",
+        "VARCHAR(100)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "sort_order",
+        "SMALLINT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "group_id"
+        ],
+        "groups",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "group_id",
+        "generation_code"
+      ],
+      [
+        "id",
+        "group_id"
+      ]
+    ],
+    "index": [],
+    "checks": []
+  },
+  "members": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "canonical_name",
+        "VARCHAR(100)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "name_kana",
+        "VARCHAR(100)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "notes",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "lock_version",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [],
+    "unique": [],
+    "index": [
+      [
+        "canonical_name"
+      ]
+    ],
+    "checks": []
+  },
+  "member_aliases": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "member_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "alias",
+        "VARCHAR(100)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "normalized_alias",
+        "VARCHAR(100)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "group_hint_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "member_id"
+        ],
+        "members",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "group_hint_id"
+        ],
+        "groups",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [],
+    "index": [
+      [
+        "normalized_alias"
+      ],
+      [
+        "member_id",
+        "normalized_alias"
+      ]
+    ],
+    "checks": []
+  },
+  "channels": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "code",
+        "VARCHAR(64)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "name",
+        "VARCHAR(150)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "broadcast_type",
+        "ENUM('terrestrial','bs','cs')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "region",
+        "VARCHAR(100)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "network_key",
+        "VARCHAR(64)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "index": [
+      [
+        "broadcast_type"
+      ]
+    ],
+    "checks": []
+  },
+  "source_definitions": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "code",
+        "VARCHAR(64)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "source_type",
+        "ENUM('group_official','broadcaster','program_official','epg','official_sns','official_video','manual','other')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "base_url",
+        "VARCHAR(2048)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "collector_class",
+        "VARCHAR(255)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "enabled",
+        "TINYINT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "settings_json",
+        "JSON",
+        true,
+        null,
+        ""
+      ],
+      [
+        "notes",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "index": [],
+    "checks": [
+      [
+        "enabled",
+        "enabled IN (0,1)"
+      ]
+    ]
+  },
+  "collection_runs": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "source_definition_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "period_from",
+        "DATE",
+        false,
+        null,
+        ""
+      ],
+      [
+        "period_to",
+        "DATE",
+        false,
+        null,
+        ""
+      ],
+      [
+        "started_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "finished_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "status",
+        "ENUM('queued','running','succeeded','partial','failed','cancelled')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "counts_json",
+        "JSON",
+        true,
+        null,
+        ""
+      ],
+      [
+        "error_message",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "source_definition_id"
+        ],
+        "source_definitions",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [],
+    "index": [
+      [
+        "source_definition_id",
+        "started_at"
+      ],
+      [
+        "status",
+        "started_at"
+      ]
+    ],
+    "checks": [
+      [
+        "period",
+        "period_from <= period_to"
+      ],
+      [
+        "finish",
+        "finished_at IS NULL OR started_at <= finished_at"
+      ]
+    ]
+  },
+  "source_records": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "source_definition_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "item_key",
+        "CHAR(64) CHARACTER SET ascii COLLATE ascii_bin",
+        false,
+        null,
+        ""
+      ],
+      [
+        "canonical_url",
+        "VARCHAR(2048)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "first_seen_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "last_seen_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "missing_since_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "source_definition_id"
+        ],
+        "source_definitions",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "source_definition_id",
+        "item_key"
+      ]
+    ],
+    "index": [],
+    "checks": [
+      [
+        "seen",
+        "first_seen_at <= last_seen_at"
+      ]
+    ]
+  },
+  "source_record_versions": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "source_record_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "version_no",
+        "INT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "content_hash",
+        "CHAR(64) CHARACTER SET ascii COLLATE ascii_bin",
+        false,
+        null,
+        ""
+      ],
+      [
+        "normalized_payload",
+        "JSON",
+        false,
+        null,
+        ""
+      ],
+      [
+        "raw_path",
+        "VARCHAR(1024)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "first_seen_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "collection_run_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "source_record_id"
+        ],
+        "source_records",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "collection_run_id"
+        ],
+        "collection_runs",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "source_record_id",
+        "version_no"
+      ]
+    ],
+    "index": [],
+    "checks": [
+      [
+        "version",
+        "version_no > 0"
+      ]
+    ]
+  },
+  "evidence_items": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "source_record_version_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "url",
+        "VARCHAR(2048)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "evidence_kind",
+        "ENUM('appearance','broadcast','first_air','rerun','membership','crown','role','performance','other')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "source_class",
+        "ENUM('group_official','broadcaster','program_official','epg','official_sns','official_video','other')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "observed_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "published_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "excerpt_or_note",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "source_record_version_id"
+        ],
+        "source_record_versions",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [],
+    "index": [
+      [
+        "observed_at"
+      ]
+    ],
+    "checks": []
+  },
+  "member_memberships": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "member_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "group_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "generation_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "started_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "ended_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "verification_status",
+        "ENUM('verified','pending')",
+        false,
+        "'pending'",
+        ""
+      ],
+      [
+        "evidence_item_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "lock_version",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "member_id"
+        ],
+        "members",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "group_id"
+        ],
+        "groups",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "generation_id",
+          "group_id"
+        ],
+        "generations",
+        [
+          "id",
+          "group_id"
+        ]
+      ],
+      [
+        [
+          "evidence_item_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "id",
+        "member_id"
+      ]
+    ],
+    "index": [
+      [
+        "member_id",
+        "started_at",
+        "ended_at"
+      ],
+      [
+        "group_id",
+        "started_at"
+      ]
+    ],
+    "checks": [
+      [
+        "period",
+        "ended_at IS NULL OR started_at < ended_at"
+      ],
+      [
+        "evidence",
+        "verification_status <> 'verified' OR evidence_item_id IS NOT NULL"
+      ]
+    ]
+  },
+  "programs": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "canonical_name",
+        "VARCHAR(255)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "default_genre",
+        "ENUM('variety','news_info','quiz','talk','drama','music','documentary','sports','other','unknown')",
+        false,
+        "'unknown'",
+        ""
+      ],
+      [
+        "crown_review_status",
+        "ENUM('pending','reviewed')",
+        false,
+        "'pending'",
+        ""
+      ],
+      [
+        "crown_review_evidence_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "notes",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "lock_version",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "crown_review_evidence_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [],
+    "index": [
+      [
+        "canonical_name"
+      ],
+      [
+        "default_genre"
+      ]
+    ],
+    "checks": [
+      [
+        "review",
+        "crown_review_status <> 'reviewed' OR crown_review_evidence_id IS NOT NULL"
+      ]
+    ]
+  },
+  "program_aliases": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "program_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "alias",
+        "VARCHAR(255)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "normalized_alias",
+        "VARCHAR(255)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "program_id"
+        ],
+        "programs",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "program_id",
+        "normalized_alias"
+      ]
+    ],
+    "index": [
+      [
+        "normalized_alias"
+      ]
+    ],
+    "checks": []
+  },
+  "program_crowns": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "program_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "group_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "member_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "starts_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "ends_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "verification_status",
+        "ENUM('verified','pending')",
+        false,
+        "'pending'",
+        ""
+      ],
+      [
+        "evidence_item_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "lock_version",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "program_id"
+        ],
+        "programs",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "group_id"
+        ],
+        "groups",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "member_id"
+        ],
+        "members",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "evidence_item_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [],
+    "index": [
+      [
+        "program_id",
+        "starts_at",
+        "ends_at"
+      ]
+    ],
+    "checks": [
+      [
+        "owner",
+        "(group_id IS NULL AND member_id IS NOT NULL) OR (group_id IS NOT NULL AND member_id IS NULL)"
+      ],
+      [
+        "period",
+        "ends_at IS NULL OR starts_at < ends_at"
+      ],
+      [
+        "evidence",
+        "verification_status <> 'verified' OR evidence_item_id IS NOT NULL"
+      ]
+    ]
+  },
+  "member_program_roles": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "member_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "program_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "role_kind",
+        "ENUM('mc','regular','recurring_cast','other')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "starts_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "ends_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "evidence_item_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "lock_version",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "member_id"
+        ],
+        "members",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "program_id"
+        ],
+        "programs",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "evidence_item_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [],
+    "index": [
+      [
+        "member_id",
+        "program_id",
+        "starts_at"
+      ]
+    ],
+    "checks": [
+      [
+        "period",
+        "ends_at IS NULL OR starts_at < ends_at"
+      ]
+    ]
+  },
+  "episodes": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "program_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "logical_episode_key",
+        "CHAR(64) CHARACTER SET ascii COLLATE ascii_bin",
+        false,
+        null,
+        ""
+      ],
+      [
+        "episode_no",
+        "VARCHAR(64)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "title",
+        "VARCHAR(255)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "content_variant",
+        "ENUM('standard','new_revision','special','unknown')",
+        false,
+        "'unknown'",
+        ""
+      ],
+      [
+        "first_tv_aired_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "first_tv_verification",
+        "ENUM('confirmed','provisional','unknown')",
+        false,
+        "'unknown'",
+        ""
+      ],
+      [
+        "first_tv_evidence_item_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "genre_override",
+        "ENUM('variety','news_info','quiz','talk','drama','music','documentary','sports','other','unknown')",
+        true,
+        null,
+        ""
+      ],
+      [
+        "crown_override",
+        "ENUM('inherit','exclude','include')",
+        false,
+        "'inherit'",
+        ""
+      ],
+      [
+        "crown_override_evidence_item_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "merged_into_episode_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "lock_version",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "notes",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "program_id"
+        ],
+        "programs",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "first_tv_evidence_item_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "crown_override_evidence_item_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "merged_into_episode_id"
+        ],
+        "episodes",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "program_id",
+        "logical_episode_key"
+      ]
+    ],
+    "index": [
+      [
+        "first_tv_aired_at"
+      ]
+    ],
+    "checks": [
+      [
+        "first_air",
+        "first_tv_verification = 'unknown' OR (first_tv_aired_at IS NOT NULL AND first_tv_evidence_item_id IS NOT NULL)"
+      ],
+      [
+        "crown",
+        "crown_override = 'inherit' OR crown_override_evidence_item_id IS NOT NULL"
+      ]
+    ]
+  },
+  "broadcasts": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "episode_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "channel_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "broadcast_key",
+        "CHAR(64) CHARACTER SET ascii COLLATE ascii_bin",
+        false,
+        null,
+        ""
+      ],
+      [
+        "scheduled_start_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "actual_start_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "actual_end_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "original_schedule_text",
+        "VARCHAR(255)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "air_status",
+        "ENUM('scheduled','aired','cancelled','postponed','unknown')",
+        false,
+        "'unknown'",
+        ""
+      ],
+      [
+        "broadcast_kind",
+        "ENUM('original','simulcast','delayed','rerun','revised','unknown')",
+        false,
+        "'unknown'",
+        ""
+      ],
+      [
+        "rerun_of_broadcast_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "lock_version",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "episode_id"
+        ],
+        "episodes",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "channel_id"
+        ],
+        "channels",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "rerun_of_broadcast_id"
+        ],
+        "broadcasts",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "episode_id",
+        "broadcast_key"
+      ]
+    ],
+    "index": [
+      [
+        "channel_id",
+        "actual_start_at"
+      ],
+      [
+        "episode_id",
+        "actual_start_at"
+      ]
+    ],
+    "checks": [
+      [
+        "aired",
+        "air_status <> 'aired' OR actual_start_at IS NOT NULL"
+      ],
+      [
+        "end",
+        "actual_end_at IS NULL OR (actual_start_at IS NOT NULL AND actual_start_at < actual_end_at)"
+      ]
+    ]
+  },
+  "broadcast_evidence_links": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "broadcast_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "evidence_item_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "evidence_role",
+        "ENUM('primary','supporting','contradicting','first_air','rerun','membership','role','crown')",
+        false,
+        "'supporting'",
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "broadcast_id"
+        ],
+        "broadcasts",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "evidence_item_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "broadcast_id",
+        "evidence_item_id"
+      ]
+    ],
+    "index": [],
+    "checks": []
+  },
+  "appearances": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "episode_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "member_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "member_membership_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "appearance_type",
+        "ENUM('regular','guest','pending_type')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "verification_status",
+        "ENUM('confirmed','provisional')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "lifecycle_status",
+        "ENUM('active','revoked')",
+        false,
+        "'active'",
+        ""
+      ],
+      [
+        "content_basis",
+        "ENUM('studio','location','new_vtr','new_comment','drama_scene','voice','independent_music_segment','archival_only','still_photo','name_only','unknown')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "approved_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "lock_version",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "notes",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "episode_id"
+        ],
+        "episodes",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "member_id"
+        ],
+        "members",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "member_membership_id",
+          "member_id"
+        ],
+        "member_memberships",
+        [
+          "id",
+          "member_id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "episode_id",
+        "member_id"
+      ]
+    ],
+    "index": [
+      [
+        "member_id",
+        "episode_id"
+      ],
+      [
+        "lifecycle_status",
+        "verification_status"
+      ]
+    ],
+    "checks": [
+      [
+        "basis",
+        "lifecycle_status <> 'active' OR content_basis NOT IN ('archival_only','still_photo','name_only','unknown')"
+      ]
+    ]
+  },
+  "appearance_candidates": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "candidate_key",
+        "CHAR(64) CHARACTER SET ascii COLLATE ascii_bin",
+        false,
+        null,
+        ""
+      ],
+      [
+        "source_record_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "member_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "episode_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "appearance_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "raw_member_text",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "raw_program_text",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "raw_schedule_text",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "review_status",
+        "ENUM('new','awaiting_evidence','accepted_confirmed','accepted_provisional','rejected','duplicate')",
+        false,
+        "'new'",
+        ""
+      ],
+      [
+        "content_basis",
+        "ENUM('studio','location','new_vtr','new_comment','drama_scene','voice','independent_music_segment','archival_only','still_photo','name_only','unknown')",
+        false,
+        "'unknown'",
+        ""
+      ],
+      [
+        "reason",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "reason_code",
+        "VARCHAR(64)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "review_revision",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "requires_recheck_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "recheck_reason",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "source_record_id"
+        ],
+        "source_records",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "member_id"
+        ],
+        "members",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "episode_id"
+        ],
+        "episodes",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "appearance_id"
+        ],
+        "appearances",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "candidate_key"
+      ]
+    ],
+    "index": [
+      [
+        "review_status",
+        "created_at"
+      ],
+      [
+        "member_id",
+        "episode_id"
+      ],
+      [
+        "requires_recheck_at"
+      ]
+    ],
+    "checks": [
+      [
+        "accepted",
+        "review_status NOT IN ('accepted_confirmed','accepted_provisional') OR (appearance_id IS NOT NULL AND member_id IS NOT NULL AND episode_id IS NOT NULL)"
+      ]
+    ]
+  },
+  "candidate_evidence_links": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "candidate_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "evidence_item_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "evidence_role",
+        "ENUM('primary','supporting','contradicting','first_air','rerun','membership','role','crown')",
+        false,
+        "'supporting'",
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "candidate_id"
+        ],
+        "appearance_candidates",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "evidence_item_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "candidate_id",
+        "evidence_item_id"
+      ]
+    ],
+    "index": [],
+    "checks": []
+  },
+  "appearance_evidence_links": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "appearance_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "evidence_item_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "evidence_role",
+        "ENUM('primary','supporting','contradicting','first_air','rerun','membership','role','crown')",
+        false,
+        "'supporting'",
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "appearance_id"
+        ],
+        "appearances",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "evidence_item_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "appearance_id",
+        "evidence_item_id"
+      ]
+    ],
+    "index": [],
+    "checks": []
+  },
+  "review_actions": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "target_type",
+        "VARCHAR(64)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "target_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "action",
+        "VARCHAR(64)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "old_values",
+        "JSON",
+        true,
+        null,
+        ""
+      ],
+      [
+        "new_values",
+        "JSON",
+        true,
+        null,
+        ""
+      ],
+      [
+        "reason",
+        "TEXT",
+        false,
+        null,
+        ""
+      ],
+      [
+        "actor",
+        "VARCHAR(64)",
+        false,
+        "'local_admin'",
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [],
+    "unique": [],
+    "index": [
+      [
+        "target_type",
+        "target_id",
+        "created_at"
+      ]
+    ],
+    "checks": []
+  },
+  "group_performances": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "episode_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "group_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "verification_status",
+        "ENUM('confirmed','provisional')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "lifecycle_status",
+        "ENUM('active','revoked')",
+        false,
+        "'active'",
+        ""
+      ],
+      [
+        "evidence_item_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "lock_version",
+        "INT UNSIGNED",
+        false,
+        "1",
+        "楽観ロック用"
+      ],
+      [
+        "notes",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "episode_id"
+        ],
+        "episodes",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "group_id"
+        ],
+        "groups",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "evidence_item_id"
+        ],
+        "evidence_items",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "episode_id",
+        "group_id"
+      ]
+    ],
+    "index": [
+      [
+        "group_id",
+        "episode_id"
+      ]
+    ],
+    "checks": []
+  },
+  "group_performance_songs": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "group_performance_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "song_title",
+        "VARCHAR(255)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "normalized_song_title",
+        "VARCHAR(255)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "performance_order",
+        "SMALLINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "group_performance_id"
+        ],
+        "group_performances",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "group_performance_id",
+        "performance_order"
+      ]
+    ],
+    "index": [],
+    "checks": [
+      [
+        "order",
+        "performance_order > 0"
+      ]
+    ]
+  },
+  "rule_versions": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "code",
+        "VARCHAR(64)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "definition_json",
+        "JSON",
+        false,
+        null,
+        ""
+      ],
+      [
+        "definition_hash",
+        "CHAR(64) CHARACTER SET ascii COLLATE ascii_bin",
+        false,
+        null,
+        ""
+      ],
+      [
+        "locked_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "description",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [],
+    "unique": [
+      [
+        "code"
+      ]
+    ],
+    "index": [],
+    "checks": []
+  },
+  "aggregation_runs": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "rule_version_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "period_from",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "period_to",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "filters_json",
+        "JSON",
+        false,
+        null,
+        ""
+      ],
+      [
+        "dataset_fingerprint",
+        "CHAR(64) CHARACTER SET ascii COLLATE ascii_bin",
+        true,
+        null,
+        ""
+      ],
+      [
+        "input_manifest_json",
+        "JSON",
+        true,
+        null,
+        ""
+      ],
+      [
+        "generated_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "status",
+        "ENUM('queued','running','succeeded','failed')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "summary_json",
+        "JSON",
+        true,
+        null,
+        ""
+      ],
+      [
+        "error_message",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "rule_version_id"
+        ],
+        "rule_versions",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [],
+    "index": [
+      [
+        "status",
+        "generated_at"
+      ],
+      [
+        "period_from",
+        "period_to"
+      ]
+    ],
+    "checks": [
+      [
+        "period",
+        "period_from < period_to"
+      ],
+      [
+        "success",
+        "status <> 'succeeded' OR (dataset_fingerprint IS NOT NULL AND input_manifest_json IS NOT NULL AND generated_at IS NOT NULL AND summary_json IS NOT NULL)"
+      ]
+    ]
+  },
+  "aggregation_results": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "aggregation_run_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "result_key",
+        "VARCHAR(191)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "scope",
+        "ENUM('member_total','member_by_group','group_total','group_music')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "member_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "group_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "display_name",
+        "VARCHAR(255)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "group_label",
+        "VARCHAR(100)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "rank",
+        "INT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "total",
+        "INT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "regular",
+        "INT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "guest",
+        "INT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "pending_type",
+        "INT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "confirmed",
+        "INT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "provisional",
+        "INT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "drama",
+        "INT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "distinct_programs",
+        "INT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "distinct_episodes",
+        "INT UNSIGNED",
+        false,
+        "0",
+        ""
+      ],
+      [
+        "extra_json",
+        "JSON",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "aggregation_run_id"
+        ],
+        "aggregation_runs",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "member_id"
+        ],
+        "members",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "group_id"
+        ],
+        "groups",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "aggregation_run_id",
+        "result_key"
+      ]
+    ],
+    "index": [
+      [
+        "aggregation_run_id",
+        "scope",
+        "rank"
+      ]
+    ],
+    "checks": [
+      [
+        "scope",
+        "(scope = 'member_total' AND member_id IS NOT NULL AND group_id IS NULL) OR (scope = 'member_by_group' AND member_id IS NOT NULL AND group_id IS NOT NULL) OR (scope IN ('group_total','group_music') AND member_id IS NULL AND group_id IS NOT NULL)"
+      ],
+      [
+        "quality",
+        "total = confirmed + provisional"
+      ],
+      [
+        "types",
+        "(scope = 'group_music' AND regular = 0 AND guest = 0 AND pending_type = 0 AND drama = 0) OR (scope <> 'group_music' AND total = regular + guest + pending_type AND drama <= total)"
+      ],
+      [
+        "rank",
+        "`rank` IS NULL OR `rank` > 0"
+      ]
+    ]
+  },
+  "coverage_days": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "source_definition_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "target_date_jst",
+        "DATE",
+        false,
+        null,
+        ""
+      ],
+      [
+        "coverage_status",
+        "ENUM('not_checked','complete','complete_no_items','partial','failed','unavailable')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "checked_at",
+        "DATETIME(6)",
+        true,
+        null,
+        ""
+      ],
+      [
+        "collection_run_id",
+        "BIGINT UNSIGNED",
+        true,
+        null,
+        ""
+      ],
+      [
+        "notes",
+        "TEXT",
+        true,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "updated_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "source_definition_id"
+        ],
+        "source_definitions",
+        [
+          "id"
+        ]
+      ],
+      [
+        [
+          "collection_run_id"
+        ],
+        "collection_runs",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [
+      [
+        "source_definition_id",
+        "target_date_jst"
+      ]
+    ],
+    "index": [
+      [
+        "target_date_jst",
+        "coverage_status"
+      ]
+    ],
+    "checks": []
+  },
+  "exports": {
+    "cols": [
+      [
+        "id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        "主キー AUTO_INCREMENT"
+      ],
+      [
+        "aggregation_run_id",
+        "BIGINT UNSIGNED",
+        false,
+        null,
+        ""
+      ],
+      [
+        "file_type",
+        "ENUM('csv','xlsx')",
+        false,
+        null,
+        ""
+      ],
+      [
+        "file_path",
+        "VARCHAR(1024)",
+        false,
+        null,
+        ""
+      ],
+      [
+        "checksum",
+        "CHAR(64) CHARACTER SET ascii COLLATE ascii_bin",
+        false,
+        null,
+        ""
+      ],
+      [
+        "created_at",
+        "DATETIME(6)",
+        false,
+        null,
+        ""
+      ]
+    ],
+    "foreign": [
+      [
+        [
+          "aggregation_run_id"
+        ],
+        "aggregation_runs",
+        [
+          "id"
+        ]
+      ]
+    ],
+    "unique": [],
+    "index": [
+      [
+        "aggregation_run_id",
+        "created_at"
+      ]
+    ],
+    "checks": []
+  }
+}
