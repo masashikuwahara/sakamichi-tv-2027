@@ -1,0 +1,444 @@
+[
+  {
+    "table": "channels",
+    "column": "broadcast_type",
+    "enum": "BroadcastType",
+    "values": [
+      "terrestrial",
+      "bs",
+      "cs"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "source_definitions",
+    "column": "source_type",
+    "enum": "SourceType",
+    "values": [
+      "group_official",
+      "broadcaster",
+      "program_official",
+      "epg",
+      "official_sns",
+      "official_video",
+      "manual",
+      "other"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "collection_runs",
+    "column": "status",
+    "enum": "CollectionRunStatus",
+    "values": [
+      "queued",
+      "running",
+      "succeeded",
+      "partial",
+      "failed",
+      "cancelled"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "evidence_items",
+    "column": "evidence_kind",
+    "enum": "EvidenceKind",
+    "values": [
+      "appearance",
+      "broadcast",
+      "first_air",
+      "rerun",
+      "membership",
+      "crown",
+      "role",
+      "performance",
+      "other"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "evidence_items",
+    "column": "source_class",
+    "enum": "EvidenceSourceClass",
+    "values": [
+      "group_official",
+      "broadcaster",
+      "program_official",
+      "epg",
+      "official_sns",
+      "official_video",
+      "other"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "member_memberships",
+    "column": "verification_status",
+    "enum": "MasterVerificationStatus",
+    "values": [
+      "verified",
+      "pending"
+    ],
+    "nullable": false,
+    "default": "'pending'"
+  },
+  {
+    "table": "programs",
+    "column": "default_genre",
+    "enum": "ProgramGenre",
+    "values": [
+      "variety",
+      "news_info",
+      "quiz",
+      "talk",
+      "drama",
+      "music",
+      "documentary",
+      "sports",
+      "other",
+      "unknown"
+    ],
+    "nullable": false,
+    "default": "'unknown'"
+  },
+  {
+    "table": "programs",
+    "column": "crown_review_status",
+    "enum": "CrownReviewStatus",
+    "values": [
+      "pending",
+      "reviewed"
+    ],
+    "nullable": false,
+    "default": "'pending'"
+  },
+  {
+    "table": "program_crowns",
+    "column": "verification_status",
+    "enum": "MasterVerificationStatus",
+    "values": [
+      "verified",
+      "pending"
+    ],
+    "nullable": false,
+    "default": "'pending'"
+  },
+  {
+    "table": "member_program_roles",
+    "column": "role_kind",
+    "enum": "MemberProgramRoleKind",
+    "values": [
+      "mc",
+      "regular",
+      "recurring_cast",
+      "other"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "episodes",
+    "column": "content_variant",
+    "enum": "EpisodeContentVariant",
+    "values": [
+      "standard",
+      "new_revision",
+      "special",
+      "unknown"
+    ],
+    "nullable": false,
+    "default": "'unknown'"
+  },
+  {
+    "table": "episodes",
+    "column": "first_tv_verification",
+    "enum": "FirstTvVerification",
+    "values": [
+      "confirmed",
+      "provisional",
+      "unknown"
+    ],
+    "nullable": false,
+    "default": "'unknown'"
+  },
+  {
+    "table": "episodes",
+    "column": "genre_override",
+    "enum": "ProgramGenre",
+    "values": [
+      "variety",
+      "news_info",
+      "quiz",
+      "talk",
+      "drama",
+      "music",
+      "documentary",
+      "sports",
+      "other",
+      "unknown"
+    ],
+    "nullable": true,
+    "default": null
+  },
+  {
+    "table": "episodes",
+    "column": "crown_override",
+    "enum": "CrownOverride",
+    "values": [
+      "inherit",
+      "exclude",
+      "include"
+    ],
+    "nullable": false,
+    "default": "'inherit'"
+  },
+  {
+    "table": "broadcasts",
+    "column": "air_status",
+    "enum": "AirStatus",
+    "values": [
+      "scheduled",
+      "aired",
+      "cancelled",
+      "postponed",
+      "unknown"
+    ],
+    "nullable": false,
+    "default": "'unknown'"
+  },
+  {
+    "table": "broadcasts",
+    "column": "broadcast_kind",
+    "enum": "BroadcastKind",
+    "values": [
+      "original",
+      "simulcast",
+      "delayed",
+      "rerun",
+      "revised",
+      "unknown"
+    ],
+    "nullable": false,
+    "default": "'unknown'"
+  },
+  {
+    "table": "broadcast_evidence_links",
+    "column": "evidence_role",
+    "enum": "EvidenceRole",
+    "values": [
+      "primary",
+      "supporting",
+      "contradicting",
+      "first_air",
+      "rerun",
+      "membership",
+      "role",
+      "crown"
+    ],
+    "nullable": false,
+    "default": "'supporting'"
+  },
+  {
+    "table": "appearances",
+    "column": "appearance_type",
+    "enum": "AppearanceType",
+    "values": [
+      "regular",
+      "guest",
+      "pending_type"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "appearances",
+    "column": "verification_status",
+    "enum": "AppearanceVerificationStatus",
+    "values": [
+      "confirmed",
+      "provisional"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "appearances",
+    "column": "lifecycle_status",
+    "enum": "LifecycleStatus",
+    "values": [
+      "active",
+      "revoked"
+    ],
+    "nullable": false,
+    "default": "'active'"
+  },
+  {
+    "table": "appearances",
+    "column": "content_basis",
+    "enum": "ContentBasis",
+    "values": [
+      "studio",
+      "location",
+      "new_vtr",
+      "new_comment",
+      "drama_scene",
+      "voice",
+      "independent_music_segment",
+      "archival_only",
+      "still_photo",
+      "name_only",
+      "unknown"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "appearance_candidates",
+    "column": "review_status",
+    "enum": "CandidateReviewStatus",
+    "values": [
+      "new",
+      "awaiting_evidence",
+      "accepted_confirmed",
+      "accepted_provisional",
+      "rejected",
+      "duplicate"
+    ],
+    "nullable": false,
+    "default": "'new'"
+  },
+  {
+    "table": "appearance_candidates",
+    "column": "content_basis",
+    "enum": "ContentBasis",
+    "values": [
+      "studio",
+      "location",
+      "new_vtr",
+      "new_comment",
+      "drama_scene",
+      "voice",
+      "independent_music_segment",
+      "archival_only",
+      "still_photo",
+      "name_only",
+      "unknown"
+    ],
+    "nullable": false,
+    "default": "'unknown'"
+  },
+  {
+    "table": "candidate_evidence_links",
+    "column": "evidence_role",
+    "enum": "EvidenceRole",
+    "values": [
+      "primary",
+      "supporting",
+      "contradicting",
+      "first_air",
+      "rerun",
+      "membership",
+      "role",
+      "crown"
+    ],
+    "nullable": false,
+    "default": "'supporting'"
+  },
+  {
+    "table": "appearance_evidence_links",
+    "column": "evidence_role",
+    "enum": "EvidenceRole",
+    "values": [
+      "primary",
+      "supporting",
+      "contradicting",
+      "first_air",
+      "rerun",
+      "membership",
+      "role",
+      "crown"
+    ],
+    "nullable": false,
+    "default": "'supporting'"
+  },
+  {
+    "table": "group_performances",
+    "column": "verification_status",
+    "enum": "AppearanceVerificationStatus",
+    "values": [
+      "confirmed",
+      "provisional"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "group_performances",
+    "column": "lifecycle_status",
+    "enum": "LifecycleStatus",
+    "values": [
+      "active",
+      "revoked"
+    ],
+    "nullable": false,
+    "default": "'active'"
+  },
+  {
+    "table": "aggregation_runs",
+    "column": "status",
+    "enum": "AggregationRunStatus",
+    "values": [
+      "queued",
+      "running",
+      "succeeded",
+      "failed"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "aggregation_results",
+    "column": "scope",
+    "enum": "AggregationScope",
+    "values": [
+      "member_total",
+      "member_by_group",
+      "group_total",
+      "group_music"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "coverage_days",
+    "column": "coverage_status",
+    "enum": "CoverageStatus",
+    "values": [
+      "not_checked",
+      "complete",
+      "complete_no_items",
+      "partial",
+      "failed",
+      "unavailable"
+    ],
+    "nullable": false,
+    "default": null
+  },
+  {
+    "table": "exports",
+    "column": "file_type",
+    "enum": "ExportFileType",
+    "values": [
+      "csv",
+      "xlsx"
+    ],
+    "nullable": false,
+    "default": null
+  }
+]
