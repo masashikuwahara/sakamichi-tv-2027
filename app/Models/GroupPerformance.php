@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
+
 use App\Enums\AppearanceVerificationStatus;
 use App\Enums\LifecycleStatus;
 
@@ -60,5 +64,35 @@ class GroupPerformance extends BaseModel
     public function songs(): HasMany
     {
         return $this->hasMany(GroupPerformanceSong::class, 'group_performance_id', 'id');
+    }
+
+    #[Scope]
+    protected function active(Builder $query): void
+    {
+        $query->where($this->qualifyColumn('lifecycle_status'), LifecycleStatus::Active->value);
+    }
+
+    #[Scope]
+    protected function revoked(Builder $query): void
+    {
+        $query->where($this->qualifyColumn('lifecycle_status'), LifecycleStatus::Revoked->value);
+    }
+
+    #[Scope]
+    protected function withQuality(Builder $query, AppearanceVerificationStatus $quality): void
+    {
+        $query->where($this->qualifyColumn('verification_status'), $quality->value);
+    }
+
+    #[Scope]
+    protected function forFirstTvPeriod(Builder $query, DateTimeInterface $from, DateTimeInterface $to): void
+    {
+        $query->whereHas('episode', static fn (Builder $episode) => $episode->firstTvBetween($from, $to)->firstTvVerified()->unmerged());
+    }
+
+    #[Scope]
+    protected function forGroup(Builder $query, int $groupId): void
+    {
+        $query->where($this->qualifyColumn('group_id'), $groupId);
     }
 }

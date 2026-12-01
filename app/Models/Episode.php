@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
+use App\Support\QueryTime;
+
 use App\Enums\CrownOverride;
 use App\Enums\EpisodeContentVariant;
 use App\Enums\FirstTvVerification;
@@ -100,5 +105,31 @@ class Episode extends BaseModel
     public function groupPerformances(): HasMany
     {
         return $this->hasMany(GroupPerformance::class, 'episode_id', 'id');
+    }
+
+    #[Scope]
+    protected function firstTvBetween(Builder $query, DateTimeInterface $from, DateTimeInterface $to): void
+    {
+        QueryTime::between($query, $this->qualifyColumn('first_tv_aired_at'), $from, $to);
+    }
+
+    #[Scope]
+    protected function firstTvVerified(Builder $query): void
+    {
+        $query->whereIn($this->qualifyColumn('first_tv_verification'), [FirstTvVerification::Confirmed->value, FirstTvVerification::Provisional->value])
+            ->whereNotNull($this->qualifyColumn('first_tv_aired_at'))
+            ->whereNotNull($this->qualifyColumn('first_tv_evidence_item_id'));
+    }
+
+    #[Scope]
+    protected function unmerged(Builder $query): void
+    {
+        $query->whereNull($this->qualifyColumn('merged_into_episode_id'));
+    }
+
+    #[Scope]
+    protected function withCrownOverride(Builder $query, CrownOverride $override): void
+    {
+        $query->where($this->qualifyColumn('crown_override'), $override->value);
     }
 }

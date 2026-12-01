@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
+use App\Support\QueryTime;
+
 use App\Enums\AirStatus;
 use App\Enums\BroadcastKind;
 
@@ -73,5 +78,23 @@ class Broadcast extends BaseModel
     public function evidenceLinks(): HasMany
     {
         return $this->hasMany(BroadcastEvidenceLink::class, 'broadcast_id', 'id');
+    }
+
+    #[Scope]
+    protected function aired(Builder $query): void
+    {
+        $query->where($this->qualifyColumn('air_status'), AirStatus::Aired->value);
+    }
+
+    #[Scope]
+    protected function ofKind(Builder $query, BroadcastKind $kind): void
+    {
+        $query->where($this->qualifyColumn('broadcast_kind'), $kind->value);
+    }
+
+    #[Scope]
+    protected function actualBetween(Builder $query, DateTimeInterface $from, DateTimeInterface $to): void
+    {
+        QueryTime::between($query, $this->qualifyColumn('actual_start_at'), $from, $to);
     }
 }

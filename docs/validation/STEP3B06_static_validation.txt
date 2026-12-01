@@ -1,0 +1,28 @@
+STEP 3-B-06 static verification
+PHP 8.4.24
+
+PASS lint app/Models/Appearance.php
+PASS lint app/Models/AppearanceCandidate.php
+PASS lint app/Models/Broadcast.php
+PASS lint app/Models/Episode.php
+PASS lint app/Models/GroupPerformance.php
+PASS lint app/Models/MemberMembership.php
+PASS lint app/Models/MemberProgramRole.php
+PASS lint app/Models/Program.php
+PASS lint app/Models/ProgramCrown.php
+PASS lint app/Models/SourceDefinition.php
+PASS lint app/Support/QueryTime.php
+PASS lint tests/Feature/SakamichiQueryScopeTest.php
+PASS unchanged existing definitions / columns / enum literals: Appearance
+PASS unchanged existing definitions / columns / enum literals: AppearanceCandidate
+PASS unchanged existing definitions / columns / enum literals: Broadcast
+PASS unchanged existing definitions / columns / enum literals: Episode
+PASS unchanged existing definitions / columns / enum literals: GroupPerformance
+PASS unchanged existing definitions / columns / enum literals: MemberMembership
+PASS unchanged existing definitions / columns / enum literals: MemberProgramRole
+PASS unchanged existing definitions / columns / enum literals: Program
+PASS unchanged existing definitions / columns / enum literals: ProgramCrown
+PASS unchanged existing definitions / columns / enum literals: SourceDefinition
+PASS 28 scopes on 10 models
+NOT RUN Laravel/PHPUnit/MariaDB (no Laravel vendor or PDO MySQL in this environment).
+Test cases generated; actual results pending Windows execution.

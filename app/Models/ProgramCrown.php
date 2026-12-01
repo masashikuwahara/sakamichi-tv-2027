@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
+use App\Support\QueryTime;
+
 use App\Enums\MasterVerificationStatus;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -61,5 +66,17 @@ class ProgramCrown extends BaseModel
     public function evidenceItem(): BelongsTo
     {
         return $this->belongsTo(EvidenceItem::class, 'evidence_item_id', 'id');
+    }
+
+    #[Scope]
+    protected function effectiveAt(Builder $query, DateTimeInterface $instant): void
+    {
+        QueryTime::effectiveAt($query, $this->qualifyColumn('starts_at'), $this->qualifyColumn('ends_at'), $instant);
+    }
+
+    #[Scope]
+    protected function verified(Builder $query): void
+    {
+        $query->where($this->qualifyColumn('verification_status'), MasterVerificationStatus::Verified->value);
     }
 }

@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
+use App\Support\QueryTime;
+
 use App\Enums\MasterVerificationStatus;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -69,5 +74,23 @@ class MemberMembership extends BaseModel
     public function appearances(): HasMany
     {
         return $this->hasMany(Appearance::class, 'member_membership_id', 'id');
+    }
+
+    #[Scope]
+    protected function effectiveAt(Builder $query, DateTimeInterface $instant): void
+    {
+        QueryTime::effectiveAt($query, $this->qualifyColumn('started_at'), $this->qualifyColumn('ended_at'), $instant);
+    }
+
+    #[Scope]
+    protected function verified(Builder $query): void
+    {
+        $query->where($this->qualifyColumn('verification_status'), MasterVerificationStatus::Verified->value);
+    }
+
+    #[Scope]
+    protected function forGroup(Builder $query, int $groupId): void
+    {
+        $query->where($this->qualifyColumn('group_id'), $groupId);
     }
 }

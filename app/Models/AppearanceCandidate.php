@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+
 use App\Enums\CandidateReviewStatus;
 use App\Enums\ContentBasis;
 
@@ -76,5 +79,17 @@ class AppearanceCandidate extends BaseModel
     public function evidenceLinks(): HasMany
     {
         return $this->hasMany(CandidateEvidenceLink::class, 'candidate_id', 'id');
+    }
+
+    #[Scope]
+    protected function withReviewStatus(Builder $query, CandidateReviewStatus $status): void
+    {
+        $query->where($this->qualifyColumn('review_status'), $status->value);
+    }
+
+    #[Scope]
+    protected function requiringRecheck(Builder $query): void
+    {
+        $query->whereNotNull($this->qualifyColumn('requires_recheck_at'));
     }
 }

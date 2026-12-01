@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use DateTimeInterface;
+use App\Support\QueryTime;
+
 use App\Enums\MemberProgramRoleKind;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -53,5 +58,11 @@ class MemberProgramRole extends BaseModel
     public function evidenceItem(): BelongsTo
     {
         return $this->belongsTo(EvidenceItem::class, 'evidence_item_id', 'id');
+    }
+
+    #[Scope]
+    protected function effectiveAt(Builder $query, DateTimeInterface $instant): void
+    {
+        QueryTime::effectiveAt($query, $this->qualifyColumn('starts_at'), $this->qualifyColumn('ends_at'), $instant);
     }
 }

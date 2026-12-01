@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+
 use App\Enums\SourceType;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -50,5 +53,11 @@ class SourceDefinition extends BaseModel
     public function coverageDays(): HasMany
     {
         return $this->hasMany(CoverageDay::class, 'source_definition_id', 'id');
+    }
+
+    #[Scope]
+    protected function enabled(Builder $query): void
+    {
+        $query->where($this->qualifyColumn('enabled'), 1);
     }
 }
