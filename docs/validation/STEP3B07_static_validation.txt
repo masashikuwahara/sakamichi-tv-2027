@@ -1,0 +1,9 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+No syntax errors detected in tests/Fixtures/SakamichiRelationGraph.php
+No syntax errors detected in tests/Feature/SakamichiModelRelationRoundTripTest.php
+
+Existing model fillable stub: PASS (2 graphs, 86 rows, 30 tables)
+Frozen manifest FK mapping and non-null fixture coverage: PASS (52/52)
+Nullable FK fixture coverage: PASS (19/19)
+SQLite translated manifest fixture insert (NOT application runtime): PASS (86 rows; FK check empty; CHECK, UNIQUE and enum checks enabled)
+Laravel/PHPUnit/MariaDB execution: NOT RUN (local verification required)
