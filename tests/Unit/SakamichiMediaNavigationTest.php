@@ -22,7 +22,7 @@ final class SakamichiMediaNavigationTest extends TestCase
         $masters = Navigation::masters();
         self::assertCount(8, $masters);
         self::assertSame(['SC-04','SC-05','SC-06','SC-08'], array_values(array_unique(array_column($masters, 'area'))));
-        self::assertSame([], Navigation::enabledMasterRoutes());
-        self::assertSame([], Navigation::enabledMasterPhases());
+        self::assertSame(['media.groups.index', 'media.generations.index'], Navigation::enabledMasterRoutes());
+        self::assertSame(['3-C-02'], Navigation::enabledMasterPhases());
     }
 }

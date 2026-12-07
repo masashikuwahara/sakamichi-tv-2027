@@ -10,4 +10,5 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(LocalMediaOnly::class)->group(function (): void {
     // Supplemental entry point; '/' remains reserved for SC-01.
     Route::get('/master', [MasterHomeController::class, 'index'])->name(Navigation::MASTER_ROUTE);
+    require __DIR__.'/media-group-generation.php';
 });

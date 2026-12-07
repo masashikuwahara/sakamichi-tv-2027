@@ -1,0 +1,12 @@
+PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)
+No syntax errors detected in app/Http/Controllers/Media/GroupGenerationController.php
+No syntax errors detected in app/Http/Requests/Media/GroupGenerationRequest.php
+No syntax errors detected in app/Support/Media/Navigation.php
+No syntax errors detected in routes/media-group-generation.php
+No syntax errors detected in routes/media.php
+No syntax errors detected in tests/Feature/SakamichiGroupGenerationWebTest.php
+No syntax errors detected in tests/Feature/SakamichiMediaShellTest.php
+No syntax errors detected in tests/Unit/SakamichiMediaNavigationTest.php
+PASS: 12 unique routes, controller methods and 7 Blade paths; no delete; nested under LocalMediaOnly; form CSRF/PATCH markers and escaped Blade output; 6 new test methods.
+PASS: source STEP3C01 SHA256SUMS.txt verified (all entries).
+NOT RUN: Laravel/PHPUnit/Blade compilation/MariaDB/Vite/browser.

@@ -48,6 +48,6 @@ final class Navigation
             && \Illuminate\Support\Facades\Route::has($item['route']);
     }
 
-    public static function enabledMasterRoutes(): array { return []; }
-    public static function enabledMasterPhases(): array { return []; }
+    public static function enabledMasterRoutes(): array { return ['media.groups.index', 'media.generations.index']; }
+    public static function enabledMasterPhases(): array { return ['3-C-02']; }
 }
