@@ -1,4 +1,0 @@
-PHP CLI 8.4.24: php -l 2/2 PASS
-Source inspection: schema_manifest.json groups/generations/review_actions; STEP3B03/04/05 Model and datetime utility
-Runtime Laravel/PHPUnit/MariaDB: NOT EXECUTED
-STEP3C01 formal ZIP: not available in current container; no existing shell modifications

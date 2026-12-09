@@ -11,4 +11,9 @@ Route::middleware(LocalMediaOnly::class)->group(function (): void {
     // Supplemental entry point; '/' remains reserved for SC-01.
     Route::get('/master', [MasterHomeController::class, 'index'])->name(Navigation::MASTER_ROUTE);
     require __DIR__.'/media-group-generation.php';
+    require __DIR__.'/media-member-alias.php';
+    require __DIR__.'/media-membership.php';
+    require __DIR__.'/media-channel.php';
+    require __DIR__.'/media-program-alias.php';
+    require __DIR__.'/media-crown-role.php';
 });

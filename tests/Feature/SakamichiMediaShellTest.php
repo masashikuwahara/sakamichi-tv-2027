@@ -30,14 +30,14 @@ final class SakamichiMediaShellTest extends TestCase
             $response->assertSee($item['label']);
         }
         foreach (Navigation::masters() as $item) {
-            if (in_array($item['phase'], ['3-C-02'], true)) {
+            if (in_array($item['phase'], ['3-C-02', '3-C-03', '3-C-04', '3-C-05', '3-C-06', '3-C-07'], true)) {
                 self::assertTrue(Navigation::masterEnabled($item));
                 $response->assertSee(route($item['route']));
             } else {
                 self::assertFalse(Navigation::masterEnabled($item));
             }
         }
-        self::assertSame(2, substr_count($response->getContent(), '管理画面へ'));
+        self::assertSame(7, substr_count($response->getContent(), '管理画面へ'));
         $response->assertSee('aria-disabled="true"', false);
         self::assertSame([], $queries);
     }
