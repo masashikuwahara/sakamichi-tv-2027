@@ -16,4 +16,6 @@ Route::middleware(LocalMediaOnly::class)->group(function (): void {
     require __DIR__.'/media-channel.php';
     require __DIR__.'/media-program-alias.php';
     require __DIR__.'/media-crown-role.php';
+    require __DIR__.'/media-source-definition.php';
+    require __DIR__.'/media-episode.php';
 });

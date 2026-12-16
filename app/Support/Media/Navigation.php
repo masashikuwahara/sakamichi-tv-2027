@@ -48,6 +48,6 @@ final class Navigation
             && \Illuminate\Support\Facades\Route::has($item['route']);
     }
 
-    public static function enabledMasterRoutes(): array { return ['media.groups.index', 'media.generations.index', 'media.members.index', 'media.memberships.index', 'media.channels.index', 'media.programs.index', 'media.crown-roles.index']; }
-    public static function enabledMasterPhases(): array { return ['3-C-02', '3-C-03', '3-C-04', '3-C-05', '3-C-06', '3-C-07']; }
+    public static function enabledMasterRoutes(): array { return ['media.groups.index', 'media.generations.index', 'media.members.index', 'media.memberships.index', 'media.channels.index', 'media.programs.index', 'media.crown-roles.index', 'media.source-definitions.index']; }
+    public static function enabledMasterPhases(): array { return ['3-C-02', '3-C-03', '3-C-04', '3-C-05', '3-C-06', '3-C-07', '3-C-08']; }
 }
