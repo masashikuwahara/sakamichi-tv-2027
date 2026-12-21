@@ -77,7 +77,8 @@ class Appearance extends BaseModel
 
     public function evidenceLinks(): HasMany
     {
-        return $this->hasMany(AppearanceEvidenceLink::class, 'appearance_id', 'id');
+        return $this->hasMany(AppearanceEvidenceLink::class, 'appearance_id', 'id')
+            ->whereRaw(AppearanceEvidenceLink::CONNECTED_SQL);
     }
 
     #[Scope]

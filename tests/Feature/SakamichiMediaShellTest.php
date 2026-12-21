@@ -25,6 +25,7 @@ final class SakamichiMediaShellTest extends TestCase
             ->assertSee('マスタ管理ホーム')->assertSee('未接続')->assertSee('aria-current="page"', false);
         foreach (Navigation::areas() as $area) {
             $response->assertSee($area['id'])->assertSee($area['label']);
+            $response->assertSee('href="'.route($area['route']).'"', false);
         }
         foreach (Navigation::masters() as $item) {
             $response->assertSee($item['label']);
@@ -38,7 +39,7 @@ final class SakamichiMediaShellTest extends TestCase
             }
         }
         self::assertSame(8, substr_count($response->getContent(), '管理画面へ'));
-        $response->assertSee('aria-disabled="true"', false);
+        $response->assertDontSee('aria-disabled="true"', false);
         self::assertSame([], $queries);
     }
 

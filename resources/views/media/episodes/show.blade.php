@@ -8,6 +8,13 @@
 @if($episode->merged_into_episode_id)
     <p class="my-3 rounded bg-amber-50 p-3">統合済み　<a class="underline" href="{{ route('media.episodes.show',$episode->merged_into_episode_id) }}">統合先を確認</a></p>
 @endif
+@unless($episode->merged_into_episode_id)
+    <div class="mt-3 flex flex-wrap gap-3 text-sm">
+        <a class="rounded-lg border border-blue-700 px-4 py-2 text-blue-700" href="{{ route('media.episodes.edit',$episode->id) }}">放送回を編集</a>
+        <a class="rounded-lg bg-[#2468a7] px-4 py-2 text-white" href="{{ route('media.episodes.broadcasts.create',$episode->id) }}">＋ 局別放送を登録</a>
+        <a class="rounded-lg border px-4 py-2" href="{{ route('media.episodes.review',$episode->id) }}">統合・分割の影響を確認</a>
+    </div>
+@endunless
 <section class="my-4 space-y-3 rounded-xl border border-slate-200 bg-white p-5 text-sm">
     <h2 class="break-all text-lg font-bold">{{ $episode->episode_no ?? 'ID '.$episode->id }}　{{ $episode->title }}</h2>
     <p class="break-all text-xs text-slate-600">内容キー　{{ $episode->logical_episode_key }}</p>
@@ -44,6 +51,9 @@
         @empty
             <p class="text-slate-600">局別の根拠なし</p>
         @endforelse
+        @unless($episode->merged_into_episode_id)
+            <a class="inline-block text-blue-700 underline" href="{{ route('media.episodes.broadcasts.edit',[$episode->id,$b->id]) }}">局別放送を編集</a>
+        @endunless
     </article>
 @empty
     <p>局別放送は未登録です。</p>

@@ -4,6 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Media;
 
+use App\Http\Requests\Media\EpisodeWriteRequest;
+use App\Models\EvidenceItem;
+use App\Services\Media\EpisodeWriteService;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
+
 use App\Http\Controllers\Controller;
 use App\Models\Channel;
 use App\Models\Program;
@@ -61,5 +67,74 @@ final class EpisodeController extends Controller
     public function show(int $episode)
     {
         return view('media.episodes.show',['episode'=>$this->service->detail($episode),'options'=>self::LABELS + self::DETAIL]);
+    }
+
+    public function create() { return $this->form(null,false,null); }
+    public function edit(int $episode) { return $this->form($episode,false,null); }
+    public function createBroadcast(int $episode) { return $this->form($episode,true,null); }
+    public function editBroadcast(int $episode,int $broadcast) { return $this->form($episode,true,$broadcast); }
+
+    private function form(?int $id,bool $airing,?int $bid)
+    {
+        $episode=$id===null ? null : $this->service->detail($id);
+        abort_if($episode?->merged_into_episode_id!==null,409,'統合済みの放送回です。');
+        $broadcast=$bid===null ? null : $episode->broadcasts->firstWhere('id',$bid);
+        abort_if($bid!==null && !$broadcast,404);
+        $target=$this->formUrl($id,$airing,$bid);
+        $options=self::LABELS+self::DETAIL;
+        $options['programs']=$id===null ? Program::orderBy('canonical_name')->get(['id','canonical_name']) : [];
+        $options['channels']=$airing ? Channel::orderBy('name')->get(['id','name','region']) : [];
+        $proofs=EvidenceItem::query()->whereIn('evidence_kind',$airing?['broadcast','rerun']:['first_air'])
+            ->when(!$airing,fn($q)=>$q->whereIn('source_class',EpisodeWriteService::OFFICIAL))
+            ->latest('id')->limit(50)->get(['id','evidence_kind','source_class','excerpt_or_note']);
+        return view('media.episodes.form',compact('episode','broadcast','airing','options','proofs','target'));
+    }
+
+    private function formUrl(?int $id,bool $airing,?int $bid): string
+    {
+        if (!$airing) { return $id===null ? route('media.episodes.create') : route('media.episodes.edit',$id); }
+        return $bid===null ? route('media.episodes.broadcasts.create',$id)
+            : route('media.episodes.broadcasts.edit',[$id,$bid]);
+    }
+
+    public function store(EpisodeWriteRequest $request)
+    {
+        return $this->write($request,null,false,null);
+    }
+
+    public function update(EpisodeWriteRequest $request,int $episode)
+    {
+        return $this->write($request,$episode,false,null);
+    }
+
+    public function storeBroadcast(EpisodeWriteRequest $request,int $episode)
+    {
+        return $this->write($request,$episode,true,null);
+    }
+
+    public function updateBroadcast(EpisodeWriteRequest $request,int $episode,int $broadcast)
+    {
+        return $this->write($request,$episode,true,$broadcast);
+    }
+
+    private function write(EpisodeWriteRequest $request,?int $id,bool $airing,?int $bid)
+    {
+        $service=app(EpisodeWriteService::class);
+        $target=$this->formUrl($id,$airing,$bid);
+        $data=$request->payload();
+        try {
+            $row=match (true) {
+                $id===null=>$service->createEpisode($data),
+                !$airing=>$service->updateEpisode($id,$data),
+                $bid===null=>$service->createBroadcast($id,$data),
+                default=>$service->updateBroadcast($id,$bid,$data),
+            };
+        } catch (ValidationException $e) {
+            return redirect($target)->withErrors($e->errors())->withInput($request->retryInput($target));
+        } catch (ConflictHttpException) {
+            return response()->view('media.master.conflict',['reloadUrl'=>$target],409);
+        }
+        return redirect()->route('media.episodes.show',$id ?? $row->id)
+            ->with('status',$airing ? '局別放送を保存しました。' : '放送回を保存しました。');
     }
 }

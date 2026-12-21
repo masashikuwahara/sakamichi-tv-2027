@@ -7,6 +7,12 @@
     <title>@yield('title', '管理画面') | Sakamichi TV Analytics</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+@if(request()->routeIs('media.aggregations.*','media.rankings.*'))
+    @php
+        $latest=\App\Models\AggregationRun::where('status','succeeded')->max('generated_at');
+        $lastAggregationLabel=$latest ? (new DateTimeImmutable($latest,new DateTimeZone('UTC')))->setTimezone(new DateTimeZone('Asia/Tokyo'))->format('Y/m/d H:i') : '未集計';
+    @endphp
+@endif
 <body class="min-h-screen bg-[#f3f6fb] text-[#1c2b45] antialiased">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">本文へ移動</a>
     <div class="min-h-screen lg:flex">
@@ -32,7 +38,7 @@
             </header>
             @include('media.partials.messages')
             @yield('content')
-            <footer class="mt-8 text-right text-xs text-[#63748c]">Sakamichi TV Analytics · STEP 3-C</footer>
+            <footer class="mt-8 text-right text-xs text-[#63748c]">Sakamichi TV Analytics · 2027</footer>
         </main>
     </div>
 </body>

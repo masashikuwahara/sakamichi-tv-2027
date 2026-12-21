@@ -3,7 +3,10 @@
 @section('heading','放送回・放送実績')
 @section('section','SC-06 / 内容回一覧')
 @section('content')
-<p class="mb-4 text-sm text-slate-600">同じ内容の放送を1行にまとめています。局別の予定、再放送、遅れ放送は詳細で確認できます。</p>
+<div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+<a class="order-last rounded-lg bg-[#2468a7] px-4 py-2 text-sm font-bold text-white" href="{{ route('media.episodes.create') }}">＋ 放送回を登録</a>
+<p class="text-sm text-slate-600">同じ内容の放送を1行にまとめています。局別の予定、再放送、遅れ放送は詳細で確認できます。</p>
+</div>
 <form action="{{ route('media.episodes.index') }}" method="get" class="mb-6 space-y-4 rounded-xl border border-slate-200 bg-white p-5 text-sm">
     <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         @foreach(['program_id'=>'番組','first_tv_verification'=>'初回の確認状況','channel_id'=>'放送局','broadcast_kind'=>'放送種別','air_status'=>'放送状況','sort'=>'並び順','per_page'=>'表示件数'] as $key=>$label)

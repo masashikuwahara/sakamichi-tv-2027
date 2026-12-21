@@ -54,7 +54,7 @@ final class SakamichiSourceDefinitionWebTest extends TestCase
     public function test_routes_local_only_and_missing_rows(): void
     {
         $this->inTestDb(function (): void {
-            self::assertFalse(Route::has('media.collectors.index'));
+            self::assertTrue(Route::has('media.collectors.index'));
             self::assertTrue(Route::has('media.members.index'));
             self::assertTrue(Route::has('media.programs.index'));
             $this->get(self::URL.'/create')->assertOk()->assertSee('name="_token"',false)
@@ -65,7 +65,7 @@ final class SakamichiSourceDefinitionWebTest extends TestCase
             $this->patch(self::URL.'/0',['reason'=>'不存在','expected_updated_at'=>'2027-01-01 00:00:00.000000'])->assertNotFound();
             $this->delete(self::URL.'/1')->assertStatus(405);
             $this->post(self::URL.'/1/run')->assertNotFound();
-            $this->get('http://localhost/collectors')->assertNotFound();
+            $this->get('http://localhost/collectors')->assertOk();
             $this->post('http://localhost/collectors/run')->assertNotFound();
             $this->get('http://example.invalid/source-definitions')->assertForbidden();
             $this->withServerVariables(['REMOTE_ADDR'=>'192.0.2.1'])->get(self::URL)->assertForbidden();

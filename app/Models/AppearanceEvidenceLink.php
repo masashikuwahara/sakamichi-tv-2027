@@ -10,6 +10,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AppearanceEvidenceLink extends BaseModel
 {
+    // Physical rows are retained. Only explicit link events change visibility.
+    public const CONNECTED_SQL = <<<'SQL'
+COALESCE((SELECT ra.action FROM review_actions ra
+ WHERE ra.target_type = 'appearance_evidence_links'
+   AND ra.target_id = appearance_evidence_links.id
+   AND ra.action IN ('detach','reconnect')
+ ORDER BY ra.id DESC LIMIT 1), 'reconnect') = 'reconnect'
+SQL;
+
     protected $table = 'appearance_evidence_links';
 
     /** @var list<string> */

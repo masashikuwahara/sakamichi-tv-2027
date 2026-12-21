@@ -117,7 +117,7 @@ final class SakamichiEpisodeReadTest extends TestCase
     {
         $this->isolated(function ($f) {
             self::assertTrue(Route::has('media.episodes.index'));
-            self::assertFalse(Route::has('media.collectors.index'));
+            self::assertTrue(Route::has('media.collectors.index'));
             $this->get('http://localhost/master')->assertOk()->assertSee(self::URL);
             foreach (['from=2027-02-30T12:00','from=2027-01-01T10:00&until=2027-01-01T10:00',
                 'sort=sql','per_page=10','page=0','air_status[]=aired','program_id=-1','extra=1',
