@@ -58,21 +58,27 @@ final class AppearanceController
                     ->whereHas('program',fn($p)=>$p->where('default_genre','drama'))));
             }
         });
+        $service=new AppearanceEligibilityService();
+        $period=Time::yearBounds(2027);
         $results=[];
         if (isset($f['decision']) || isset($f['missing'])) {
             $page=(int)($f['page']??1);
             $total=0;
             $items=[];
-            foreach ($q->lazy(100) as $a) {
-                $r=$this->result($a);
-                if (isset($f['decision']) && $r['decision']!==$f['decision']) { continue; }
-                if (isset($f['missing']) && !in_array('EVIDENCE_INSUFFICIENT',$r['reason_codes'],true)) { continue; }
-                if (intdiv($total++,25)===$page-1) { $items[]=$a; $results[$a->id]=$r; }
+            foreach ($q->lazy(100)->chunk(100) as $chunk) {
+                $part=$chunk->all();
+                $batch=$service->evaluateBatch($part,$period,'2027-v1');
+                foreach ($part as $a) {
+                    $r=$batch[$a->id];
+                    if (isset($f['decision']) && $r['decision']!==$f['decision']) { continue; }
+                    if (isset($f['missing']) && !in_array('EVIDENCE_INSUFFICIENT',$r['reason_codes'],true)) { continue; }
+                    if (intdiv($total++,25)===$page-1) { $items[]=$a; $results[$a->id]=$r; }
+                }
             }
             $rows=new LengthAwarePaginator($items,$total,25,$page,['path'=>$request->url()]);
         } else {
             $rows=$q->paginate(25);
-            foreach ($rows as $a) { $results[$a->id]=$this->result($a); }
+            $results=$service->evaluateBatch($rows->getCollection(),$period,'2027-v1');
         }
         $rows->withQueryString();
         return view('media.appearances-index',compact('fields','rows','results','f'));

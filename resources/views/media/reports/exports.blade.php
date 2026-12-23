@@ -18,13 +18,13 @@
 <label class="min-w-0">集計履歴（JST・終了日未満）
 <select name="run" required class="mt-1 block max-w-full rounded-lg border border-slate-300 bg-white p-2">
 @foreach($runs as $r)
-<option value="{{ $r->id }}" @selected($selected===$r->id)>#{{ $r->id }}　{{ $r->period_from->setTimezone('Asia/Tokyo')->format('Y/m/d') }} ～ {{ $r->period_to->setTimezone('Asia/Tokyo')->format('Y/m/d') }}　生成 {{ $r->generated_at->setTimezone('Asia/Tokyo')->format('Y/m/d H:i') }}</option>
+<option value="{{ $r->id }}" @selected($selected===$r->id)>#{{ $r->id }}　{{ $r->period_from->setTimezone('Asia/Tokyo')->format('Y/m/d') }} ～ {{ $r->period_to->setTimezone('Asia/Tokyo')->format('Y/m/d') }}　生成 {{ $r->generated_at->setTimezone('Asia/Tokyo')->format('Y/m/d H:i') }}　{{ \App\Services\Media\RankingContext::conditions($r->filters_json) }}</option>
 @endforeach
 </select></label>
 <button class="rounded-lg bg-blue-800 px-4 py-2 font-bold text-white" name="format" value="xlsx">XLSXを作成</button>
 <button class="rounded-lg border border-blue-800 px-4 py-2 font-bold text-blue-800" name="format" value="csv">CSVを作成</button>
 </form>
-<p class="leading-6 text-slate-600">選択した履歴の全種別・全行を出力します。画面上の絞り込みは適用しません。<br>集計条件と調査進捗は、XLSXでは「集計情報」シート、CSVでは別ファイルです。</p>
+<p class="leading-6 text-slate-600">保存時の表示グループで全種別を出力します。ランキング画面での一時的な絞り込みは適用しません。<br>集計条件と調査進捗は、XLSXでは「集計情報」シート、CSVでは別ファイルです。</p>
 @endif
 </section>
 <h2 class="text-lg font-bold">出力履歴　{{ $items->total() }} 件</h2>

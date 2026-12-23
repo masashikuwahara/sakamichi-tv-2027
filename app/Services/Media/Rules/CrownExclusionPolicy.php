@@ -24,6 +24,13 @@ final class CrownExclusionPolicy
         $at = is_string($atJst) ? MembershipPeriod::utc($atJst) : BroadcastDateTime::formatUtc($atJst);
         $p = Program::query()->with(['crownReviewEvidence','crowns.evidenceItem','crowns.group'])->findOrFail($programId);
         $e = Episode::query()->where('program_id',$programId)->with('crownOverrideEvidence')->findOrFail($episodeId);
+        return self::forEpisode($p,$e,$at);
+    }
+
+    /** The caller supplies the same program and episode with their review evidence loaded. */
+    public static function forEpisode(Program $p,Episode $e,string $at): array
+    {
+        if ($p->id!==$e->program_id) { throw new \LogicException('PROGRAM_MISMATCH'); }
         if ($e->first_tv_aired_at === null || $e->first_tv_verification->value === 'unknown' || $e->first_tv_evidence_item_id === null || $e->merged_into_episode_id !== null || BroadcastDateTime::formatUtc($e->first_tv_aired_at) !== $at) {
             return self::result(null,'FIRST_AIR_UNRESOLVED');
         }

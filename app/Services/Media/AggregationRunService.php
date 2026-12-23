@@ -29,11 +29,13 @@ final class AggregationRunService
 
     private function saveRun(array $period,string $rule_code,array $scopes,array $filters): array
     {
-        $quality=['confirmed','provisional'];
+        $quality=array_key_exists('quality',$filters)?$filters['quality']:RankingContext::BOTH;
         if ($rule_code!=='2027-v1' || !$scopes || !array_is_list($scopes)
             || array_filter($scopes,fn($s)=>!in_array($s,self::SCOPES,true))
             || count(array_unique($scopes))!==count($scopes)
-            || ($filters && $filters!==['quality'=>$quality])
+            || array_diff_key($filters,['quality'=>1,'group_id'=>1])
+            || !in_array($quality,[RankingContext::BOTH,['confirmed']],true)
+            || (array_key_exists('group_id',$filters) && !is_int($filters['group_id']))
             || array_diff_key($period,['from'=>1,'to'=>1])
             || !is_string($period['from']??null) || !is_string($period['to']??null)) {
             throw new \InvalidArgumentException('集計条件を確認してください。');
@@ -43,15 +45,22 @@ final class AggregationRunService
         $bounds=['from'=>Time::fromJstBroadcast($from,'00:00'),'to'=>Time::fromJstBroadcast($to,'00:00')];
         if ($from<'2027-01-01' || $from>=$to) { throw new \InvalidArgumentException('集計期間が不正です。'); }
         $rule=RuleVersion::where('code',$rule_code)->firstOrFail();
+        $group=null;
+        if (isset($filters['group_id'])) {
+            $group=\App\Models\Group::whereIn('code',GroupGenerationService::GROUP_CODES)->find($filters['group_id']);
+            if (!$group) { throw new \InvalidArgumentException('対象外のグループです。'); }
+        }
         $filters=['quality'=>$quality,'scopes'=>array_values(array_intersect(self::SCOPES,$scopes))];
+        if ($group) { $filters+=['group_id'=>$group->id,'group_name'=>$group->name]; }
         $run=new AggregationRun(['period_from'=>$bounds['from'],'period_to'=>$bounds['to'],
             'rule_version_id'=>$rule->id,'filters_json'=>$filters,'status'=>'running']);
         if (!$run->save()) { throw new \RuntimeException('集計を開始できません。'); }
         try {
             $snapshot=function () use ($run,$from,$to,$period,$bounds,$filters,$rule_code) {
                 $rule=RuleVersion::where('code',$rule_code)->findOrFail($run->rule_version_id);
-                $calc=(new AppearanceAggregator())->calculate($from,$to);
-                $music=(new MusicAggregator())->calculate($bounds);
+                $confirmedOnly=$filters['quality']===['confirmed'];
+                $calc=(new AppearanceAggregator())->calculate($from,$to,true,$confirmedOnly);
+                $music=(new MusicAggregator())->calculate($bounds,$confirmedOnly);
                 $summary=$calc['preview'];
                 $sets=['member_total'=>$summary['member_total'],'group_total'=>$summary['group_total'],
                     'member_by_group'=>array_merge([], ...array_values($summary['member_by_group'])),
@@ -76,9 +85,17 @@ final class AggregationRunService
                     }
                 }
                 $summary['result_counts']=$counts;
+                $manifestJson=json_encode($manifest,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+                $summaryJson=json_encode($summary,JSON_THROW_ON_ERROR);
+                // Keep the original snapshot and fingerprint intact. Allow for statement and binding overhead.
+                $limit=(int) DB::selectOne('SELECT @@session.max_allowed_packet AS bytes_allowed',[],false)->bytes_allowed;
+                $bytes=strlen($manifestJson)+strlen($summaryJson);
+                if ($bytes+4096>$limit) {
+                    throw new \LengthException("SKTV_PACKET_LIMIT JSON={$bytes} bytes + margin=4096 bytes, max_allowed_packet={$limit} bytes");
+                }
                 $done=AggregationRun::whereKey($run->id)->where('status','running')->update([
-                    'status'=>'succeeded','generated_at'=>now('UTC'),'summary_json'=>json_encode($summary,JSON_THROW_ON_ERROR),
-                    'dataset_fingerprint'=>$hash,'input_manifest_json'=>json_encode($manifest,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)
+                    'status'=>'succeeded','generated_at'=>now('UTC'),'summary_json'=>$summaryJson,
+                    'dataset_fingerprint'=>$hash,'input_manifest_json'=>$manifestJson
                 ]);
                 if ($done!==1) { throw new \RuntimeException('集計状態が変更されています。'); }
                 return ['run_id'=>$run->id,'status'=>'succeeded','result_counts'=>$counts,'dataset_fingerprint'=>$hash];

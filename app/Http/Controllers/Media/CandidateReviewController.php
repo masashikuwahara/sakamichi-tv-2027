@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Media;
 
 use App\Http\Controllers\Controller;
 use App\Services\Media\{CandidateReviewService,CandidateQueryService};
+use App\Services\Media\ScheduleMatchService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
@@ -69,9 +70,13 @@ final class CandidateReviewController extends Controller
         $matches=$this->service->matches($c);
         $names=['member'=>$members->pluck('canonical_name','id'),
             'program'=>\App\Models\Program::whereIn('id',$matches['program']['candidates'])->pluck('canonical_name','id')];
-        $members=$members->sortBy(fn($m)=>in_array($m->id,$matches['member']['candidates'],true)?0:1);
-        $episodes=$episodes->sortBy(fn($e)=>in_array($e->program_id,$matches['program']['candidates'],true)?0:1);
-        return view('media.candidates.approval',compact('c','members','episodes','matches','names'));
+        $suggestions=(new ScheduleMatchService())->suggest($c);
+        $members=$members->sortBy(fn($m)=>in_array($m->id,$matches['member']['candidates'],true)?0:
+            (in_array($m->id,$suggestions['memberIds']??[],true)?1:2));
+        $episodes=$episodes->sortBy(fn($e)=>in_array($e->id,$suggestions['episodeIds']??[],true)?0:
+            (in_array($e->program_id,$matches['program']['candidates'],true)?1:
+                (in_array($e->program_id,$suggestions['programIds']??[],true)?2:3)));
+        return view('media.candidates.approval',compact('c','members','episodes','matches','names','suggestions'));
     }
 
     public function previewApproval(Request $request,int $candidate)

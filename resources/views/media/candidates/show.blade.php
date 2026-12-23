@@ -20,6 +20,7 @@
     @if($c->requires_recheck_at)<strong class="break-all text-amber-900">要再照合　{{ $date($c->requires_recheck_at) }}　{{ $c->recheck_reason }}</strong>@endif
     <span class="ml-auto">参照専用 ／ 日時はJST</span>
 </div>
+@include('media.candidates.schedule-matches')
 <div class="grid items-start gap-4 text-sm xl:grid-cols-3">
     <section class="{{ $card }}">
         <h2 class="{{ $heading }}">取得情報と原表記</h2>

@@ -73,10 +73,13 @@ final class ExportService
     private function tables(AggregationRun $run): array
     {
         $s=$run->summary_json;
-        $rows=[['集計種別','順位','表示名','出演時所属','総回数','レギュラー','ゲスト','形態保留','ドラマ内数','確認済み','簡易採用','番組数','内容回数']];
+        $context=new RankingContext($run);
+        $group=$run->filters_json['group_id']??null;
+        $memberIds=$group?array_fill_keys($context->memberIds($group),true):[];
+        $rows=[['集計種別','順位','表示名','出演時所属','総回数','レギュラー','ゲスト','形態保留','ドラマ内数','確認済み','簡易採用','番組数','内容回数','出演時の期（個人総合は所属併記）']];
         $meta=[['項目','内容'],['集計ID',$run->id],['開始日（JST・含む）',$s['from']],['終了日（JST・含まない）',$s['until']],
             ['ルール版',$s['rule']],['生成日時（JST）',$run->generated_at->setTimezone('Asia/Tokyo')->format('Y-m-d H:i:s')],
-            ['入力識別値',$run->dataset_fingerprint],['採用品質','確認済み ＋ 簡易採用'],['採用出演人回',$s['counts']['countable']],
+            ['入力識別値',$run->dataset_fingerprint],['採用品質',RankingContext::quality($run->filters_json)],['表示グループ',$run->filters_json['group_name']??'全グループ'],['件数・順位','集計情報の件数は全グループ。表示対象を絞っても保存時の順位・回数を維持'],['採用出演人回',$s['counts']['countable']],
             ['個人除外',$s['counts']['excluded']],['個人要確認',$s['counts']['needs_review']],
             ['歌唱回数',$s['music_counts']['countable']],['歌唱除外',$s['music_counts']['excluded']],['歌唱要確認',$s['music_counts']['needs_review']],
             ['初回日時なし（全期間）',$s['undated_active_all']],['新規・根拠待ち候補（全期間）',$s['pending_candidates_all']],
@@ -91,8 +94,11 @@ final class ExportService
             $records=$query->orderBy('rank')->orderBy('id')->get();
             if ($records->count()!==$count) { throw new \RuntimeException('Incomplete snapshot'); }
             foreach ($records as $r) {
+                if ($group && ($scope==='member_total'?!isset($memberIds[$r->member_id]):$r->group_id!=$group)) {
+                    continue;
+                }
                 $rows[]=[self::LABELS[$scope],$r->rank,$r->display_name,$scope==='member_by_group'?$r->group_label:'',
-                    $r->total,$r->regular,$r->guest,$r->pending_type,$r->drama,$r->confirmed,$r->provisional,$r->distinct_programs,$r->distinct_episodes];
+                    $r->total,$r->regular,$r->guest,$r->pending_type,$r->drama,$r->confirmed,$r->provisional,$r->distinct_programs,$r->distinct_episodes,$context->generation($r)];
             }
         }
         return [$rows,$meta];

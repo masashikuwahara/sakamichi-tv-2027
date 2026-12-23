@@ -15,7 +15,7 @@ final class ExportController
     {
         $v=$request->validate(['run'=>'nullable|integer|min:1','page'=>'sometimes|integer|min:1|max:1000000']);
         $runs=AggregationRun::where('status','succeeded')->orderByDesc('generated_at')->orderByDesc('id')
-            ->get(['id','period_from','period_to','generated_at']);
+            ->get(['id','period_from','period_to','generated_at','filters_json']);
         $selected=(int)($v['run']??$runs->first()?->id);
         abort_if(isset($v['run']) && !$runs->contains('id',$selected),404);
         $items=Export::orderByDesc('id')->paginate(20)->withQueryString();

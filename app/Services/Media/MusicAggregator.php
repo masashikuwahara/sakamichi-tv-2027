@@ -9,7 +9,7 @@ use App\Services\Media\Rules\CrownExclusionPolicy as Crown;
 
 final class MusicAggregator
 {
-    public function calculate(array $period): array
+    public function calculate(array $period, bool $confirmedOnly=false): array
     {
         $rows = $decisions = [];
         $query = GroupPerformance::with(['group','evidenceItem','episode.firstTvEvidence',
@@ -37,6 +37,9 @@ final class MusicAggregator
             if ($crown['is_crown']===true) { $excluded[]='TARGET_CROWN'; }
             if ($crown['is_crown']===null) { $pending[]='CROWN_REVIEW_PENDING'; }
             $decision = $excluded ? 'excluded' : ($pending ? 'needs_review' : 'countable');
+            if ($confirmedOnly && $decision==='countable' && $p->verification_status->value!=='confirmed') {
+                $decision='filtered';
+            }
             $decisions[$p->id]=['decision'=>$decision,'reason_codes'=>array_merge($excluded,$pending)];
             if ($decision!=='countable') { continue; }
 

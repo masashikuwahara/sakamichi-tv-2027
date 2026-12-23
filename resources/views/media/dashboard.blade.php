@@ -34,7 +34,7 @@
 <p class="mb-4 text-blue-100">{{ $run?'この履歴にはグループ歌唱のみ保存されています。':'指定期間の成功履歴がありません。' }}</p>
 @endif
 <p class="border-t border-[#435d80] pt-3 text-xs leading-6 text-blue-100">{{ $from }} 以上 ～ {{ $until }} 未満（JST）<br>
-@if($run){{ $run->summary_json['rule'] }}　生成 {{ $run->generated_at->setTimezone('Asia/Tokyo')->format('Y/m/d H:i') }} JST　識別値 {{ substr($run->dataset_fingerprint,0,12) }}@endif</p>
+@if($run){{ \App\Services\Media\RankingContext::conditions($run->filters_json) }}（この画面は全体）　{{ $run->summary_json['rule'] }}　生成 {{ $run->generated_at->setTimezone('Asia/Tokyo')->format('Y/m/d H:i') }} JST　識別値 {{ substr($run->dataset_fingerprint,0,12) }}@endif</p>
 @if($run)<a class="mt-3 inline-block font-semibold underline underline-offset-4" href="{{ route('media.rankings.show',$run->id) }}">保存時のランキングを見る</a>@endif
 </section>
 <section class="{{ $panel }}">

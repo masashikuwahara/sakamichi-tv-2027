@@ -41,7 +41,7 @@ XML;
 <cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs>
 <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>
 XML;
-            $zip['xl/worksheets/sheet1.xml']=$this->sheet($results,[20,10,26,22,12,16,12,14,16,14,14,12,14],true);
+            $zip['xl/worksheets/sheet1.xml']=$this->sheet($results,[20,10,26,22,12,16,12,14,16,14,14,12,14,44],true);
             $zip['xl/worksheets/sheet2.xml']=$this->sheet($metadata,[48,90],false);
             unset($zip);
             if (!copy($tmp,$file)) { throw new \RuntimeException('XLSX copy failed'); }
@@ -82,6 +82,6 @@ XML;
             }
             $xml.='</row>';
         }
-        return $xml.'</sheetData>'.($filter?'<autoFilter ref="A1:M'.count($rows).'"/>':'').'</worksheet>';
+        return $xml.'</sheetData>'.($filter?'<autoFilter ref="A1:N'.count($rows).'"/>':'').'</worksheet>';
     }
 }

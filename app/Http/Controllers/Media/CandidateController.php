@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Media;
 use App\Http\Controllers\Controller;
 use App\Models\{Group,Member,Program,SourceDefinition};
 use App\Services\Media\CandidateQueryService;
+use App\Services\Media\ScheduleMatchService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -53,7 +54,7 @@ final class CandidateController extends Controller
         $row=$this->service->detail($candidate);
         $eligibility=$row->appearance_id ? (new \App\Services\Media\AppearanceEligibilityService())->evaluate(
             $row->appearance_id,\App\Support\BroadcastDateTime::yearBounds(2027),'2027-v1') : null;
-        return view('media.candidates.show',['candidate'=>$row,'eligibility'=>$eligibility,
+        return view('media.candidates.show',['suggestions'=>(new ScheduleMatchService())->suggest($row),'candidate'=>$row,'eligibility'=>$eligibility,
             'history'=>$this->service->history($candidate),'options'=>self::LABELS+[
                 'basis'=>['studio'=>'スタジオ','location'=>'ロケ','new_vtr'=>'新規VTR','new_comment'=>'新規コメント',
                     'drama_scene'=>'ドラマ出演','voice'=>'声の出演','independent_music_segment'=>'独立した音楽コーナー',

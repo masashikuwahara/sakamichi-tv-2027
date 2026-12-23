@@ -19,14 +19,14 @@ final class AppearanceAggregator
         return $this->calculate($from,$until,false)['preview'];
     }
 
-    public function calculate(string $from, string $until, bool $capture = true): array
+    public function calculate(string $from, string $until, bool $capture = true, bool $confirmedOnly = false): array
     {
         $period = ['from'=>Time::fromJstBroadcast($from,'00:00'), 'to'=>Time::fromJstBroadcast($until,'00:00')];
         if ($from < '2027-01-01' || $from >= $until) {
             throw new \InvalidArgumentException('2027-01-01以降で開始日より後の終了日を指定してください。');
         }
 
-        return DB::transaction(function () use ($from, $until, $period, $capture) {
+        return DB::transaction(function () use ($from, $until, $period, $capture, $confirmedOnly) {
             $rule = RuleVersion::where('code',self::RULE)->first();
             if (!$rule?->locked_at || $rule->definition_hash !== self::HASH ||
                 hash('sha256',json_encode($rule->definition_json,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)) !== self::HASH) {
@@ -36,29 +36,37 @@ final class AppearanceAggregator
             $decisions = $totals = $groups = $byGroup = $reasons = [];
             $counts = ['countable'=>0,'excluded'=>0,'needs_review'=>0];
             // One appearance per member and episode (unique key). Never join broadcasts into the count.
-            $query = Appearance::with(['member:id,canonical_name','episode:id,program_id'])
+            $query = Appearance::with(['member:id,canonical_name'])
                 ->whereHas('episode',fn($q)=>$q->firstTvBetween($period['from'],$period['to']));
-            foreach ($query->lazyById(200) as $a) {
-                $d = $service->evaluate($a->id,$period,self::RULE);
-                if (in_array('RULE_UNAVAILABLE',$d['reason_codes'],true)) {
-                    throw new \DomainException('集計ルールが無効です。');
-                }
-                if ($capture) {
-                    sort($d['broadcast_ids'],SORT_NUMERIC);
-                    $decisions[$a->id]=$d;
-                }
-                $counts[$d['decision']]++;
-                if ($d['decision'] !== 'countable') {
-                    foreach ($d['reason_codes'] as $reason) {
-                        $reasons[$reason] = ($reasons[$reason] ?? 0) + 1;
+            foreach ($query->lazyById(200)->chunk(200) as $chunk) {
+                $items=$chunk->all();
+                $batch=$service->evaluateBatch($items,$period,self::RULE);
+                foreach ($items as $a) {
+                    $d=$batch[$a->id];
+                    if (in_array('RULE_UNAVAILABLE',$d['reason_codes'],true)) {
+                        throw new \DomainException('集計ルールが無効です。');
                     }
-                    continue;
+                    if ($confirmedOnly && $d['decision']==='countable' && $a->verification_status->value!=='confirmed') {
+                        $d['decision']='filtered';
+                        $counts['filtered']??=0;
+                    }
+                    if ($capture) {
+                        sort($d['broadcast_ids'],SORT_NUMERIC);
+                        $decisions[$a->id]=$d;
+                    }
+                    $counts[$d['decision']]++;
+                    if ($d['decision'] !== 'countable') {
+                        foreach ($d['reason_codes'] as $reason) {
+                            $reasons[$reason] = ($reasons[$reason] ?? 0) + 1;
+                        }
+                        continue;
+                    }
+                    $group = $d['group_id'];
+                    $byGroup[$group] ??= [];
+                    $this->add($totals,$a,$d,'member_total');
+                    $this->add($groups,$a,$d,'group_total');
+                    $this->add($byGroup[$group],$a,$d,'member_by_group');
                 }
-                $group = $d['group_id'];
-                $byGroup[$group] ??= [];
-                $this->add($totals,$a,$d,'member_total');
-                $this->add($groups,$a,$d,'group_total');
-                $this->add($byGroup[$group],$a,$d,'member_by_group');
             }
             ksort($byGroup);
             ksort($reasons);

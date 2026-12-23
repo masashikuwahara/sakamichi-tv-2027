@@ -32,24 +32,54 @@ final class AppearanceEligibilityService
     public function evaluate(int $appearance_id,array $period,string $rule_version): array
     {
         $a=Appearance::with('evidenceLinks.evidenceItem')->findOrFail($appearance_id);
-        $proof=$a->evidenceLinks->contains(fn($l)=>in_array($l->evidence_role->value,['primary','supporting'],true)
-            && Crown::official($l->evidenceItem,'appearance'));
+        $proof=$this->hasProof($a);
         return $this->inspect($a->episode_id,$a->member_id,$a->content_basis->value,$proof,$period,$rule_version,$a);
+    }
+
+    private function hasProof(Appearance $a): bool
+    {
+        return $a->evidenceLinks->contains(fn($l)=>in_array($l->evidence_role->value,['primary','supporting'],true)
+            && Crown::official($l->evidenceItem,'appearance'));
+    }
+
+    /** For read-only lists and aggregation only. No data lives beyond the current chunk. */
+    public function evaluateBatch(iterable $items,array $period,string $rule): array
+    {
+        $rows=new \Illuminate\Database\Eloquent\Collection($items);
+        if ($rows->isEmpty()) { return []; }
+        $rows->load(['evidenceLinks.evidenceItem','episode.firstTvEvidence','episode.crownOverrideEvidence',
+            'episode.program.crownReviewEvidence','episode.program.crowns.evidenceItem','episode.program.crowns.group',
+            'episode.broadcasts.channel','episode.broadcasts.evidenceLinks.evidenceItem']);
+        $history=MemberMembership::with('group')->verified()->whereIn('member_id',$rows->pluck('member_id')->unique())
+            ->orderBy('id')->get()->groupBy('member_id');
+        $version=RuleVersion::where('code',$rule)->first();
+        $results=[];
+        foreach ($rows as $a) {
+            $verified=$history->get($a->member_id) ?? new \Illuminate\Database\Eloquent\Collection();
+            $results[$a->id]=$this->decide($a->episode,$a->member_id,$a->content_basis->value,
+                $this->hasProof($a),$period,$rule,$a,$version,$verified);
+        }
+        return $results;
     }
 
     public function inspect(int $episodeId,int $memberId,string $basis,bool $proof,array $period,
         string $rule='2027-v1',?Appearance $saved=null): array
     {
+        $e=Episode::with(['program','firstTvEvidence','broadcasts.channel','broadcasts.evidenceLinks.evidenceItem'])->findOrFail($episodeId);
+        return $this->decide($e,$memberId,$basis,$proof,$period,$rule,$saved,RuleVersion::where('code',$rule)->first(),null);
+    }
+
+    private function decide(Episode $e,int $memberId,string $basis,bool $proof,array $period,string $rule,
+        ?Appearance $saved,?RuleVersion $version,?\Illuminate\Database\Eloquent\Collection $verified): array
+    {
         $from=Time::toUtc($period['from']);
         $to=Time::toUtc($period['to']);
         if ($from>=$to) { throw new \InvalidArgumentException('Invalid reporting period'); }
-        $e=Episode::with(['program','firstTvEvidence','broadcasts.channel','broadcasts.evidenceLinks.evidenceItem'])->findOrFail($episodeId);
         $at=$e->first_tv_aired_at;
         $genre=($e->genre_override ?? $e->program->default_genre)->value;
         $pending=$excluded=$aired=[];
         $m=null;
         $crown=null;
-        $version=RuleVersion::where('code',$rule)->first();
         if ($rule!=='2027-v1' || !$version?->locked_at ||
             $version->definition_hash!=='ee8ff7989134d629eab35bfc7df93f427cd8c05c97b79101a8d4c419b7f5bf87'
             || hash('sha256',json_encode($version->definition_json,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR))!==$version->definition_hash) {
@@ -78,14 +108,16 @@ final class AppearanceEligibilityService
                 $aired[]=$b->id;
             }
             if (!$aired) { $pending[]='AIR_NOT_CONFIRMED'; }
-            $resolved=(new MembershipAtAirTime())->resolve($memberId,$at);
+            $resolved=$verified===null ? (new MembershipAtAirTime())->resolve($memberId,$at)
+                : MembershipAtAirTime::fromVerified($verified,$at);
             $m=$resolved['membership'];
             if ($resolved['status']==='ambiguous' || ($m && $saved && $m->id!==$saved->member_membership_id)) {
                 $pending[]='MEMBERSHIP_AMBIGUOUS';
             } elseif (!$m || !in_array($m->group->code,GroupGenerationService::GROUP_CODES,true)) {
                 $pending[]='MEMBERSHIP_MISSING';
             }
-            $crown=(new Crown())->evaluate($e->program_id,$episodeId,$at);
+            $crown=$verified===null ? (new Crown())->evaluate($e->program_id,$e->id,$at)
+                : Crown::forEpisode($e->program,$e,Time::formatUtc($at));
             if ($crown['is_crown']===null) { $pending[]='CROWN_REVIEW_PENDING'; }
             elseif ($crown['is_crown']) { $excluded[]='TARGET_CROWN'; }
         }
@@ -93,6 +125,8 @@ final class AppearanceEligibilityService
         elseif ($basis==='unknown') { $pending[]='BASIS_UNRESOLVED'; }
         elseif ($genre==='drama' && $basis!=='drama_scene') { $pending[]='DRAMA_UNVERIFIED'; }
         elseif ($genre==='music' && $basis!=='independent_music_segment') { $pending[]='MUSIC_UNVERIFIED'; }
+        // Eager loading and single-row queries can return identical broadcasts in different orders.
+        sort($aired,SORT_NUMERIC);
         return [
             'decision'=>$excluded?'excluded':($pending?'needs_review':'countable'),
             'reason_codes'=>array_merge($excluded,$pending),'pending'=>$pending,

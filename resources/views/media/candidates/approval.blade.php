@@ -9,6 +9,7 @@
 @endphp
 <form class="max-w-5xl space-y-4 text-sm" method="post" action="{{ route('media.candidates.approval-preview',$c->id) }}">
     @csrf
+@include('media.candidates.schedule-matches')
     <input type="hidden" name="expected_revision" value="{{ $c->review_revision }}">
     <div class="{{ $card }}">
         <h2 class="font-bold">原表記と照合</h2>
@@ -39,7 +40,7 @@
         <label class="block">放送回（初回日時 JST）<select name="episode_id" class="{{ $input }}" required>
             <option value="">同じ内容の放送回を選択してください</option>
             @foreach($episodes as $e)
-                <option value="{{ $e->id }}" @selected($c->episode_id===$e->id)>{{ in_array($e->program_id,$matches['program']['candidates'],true)?'【番組一致】':'' }}#{{ $e->id }}　{{ $e->program->canonical_name }}（番組 #{{ $e->program_id }}）　{{ $e->episode_no }} {{ $e->title }}　{{ $e->first_tv_aired_at?->setTimezone('Asia/Tokyo')->format('Y/m/d H:i:s') ?? '未確認' }}</option>
+                <option value="{{ $e->id }}" @selected($c->episode_id===$e->id)>@if(in_array($e->id,$suggestions['episodeIds']??[],true))【開始日時一致】@endif{{ in_array($e->program_id,$matches['program']['candidates'],true)?'【番組一致】':'' }}#{{ $e->id }}　{{ $e->program->canonical_name }}（番組 #{{ $e->program_id }}）　{{ $e->episode_no }} {{ $e->title }}　{{ $e->first_tv_aired_at?->setTimezone('Asia/Tokyo')->format('Y/m/d H:i:s') ?? '未確認' }}</option>
             @endforeach
         </select></label>
         <div class="grid gap-3 md:grid-cols-3">
